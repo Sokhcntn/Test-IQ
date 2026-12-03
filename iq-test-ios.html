@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trắc nghiệm IQ</title>
+
+<style>
+:root{--bg:#fffcf2;--ink:#23301f;--mute:#667060;--line:#ece6cf;--card:#fff;--g:#2fa05a;--y:#f6bd16;--o:#f58220;--r:#e23d3d;
+--font:-apple-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;min-height:100vh;min-height:100dvh;
+background-image:radial-gradient(circle at 100% 0,#fff3c4 0,transparent 38%),radial-gradient(circle at 0 100%,#dff3e3 0,transparent 35%)}
+main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.12;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.35rem;line-height:1.35;margin:0 0 18px}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.spectrum{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:26px 0 8px}
+.spectrum i{flex:1}
+.spectrum i:nth-child(1){background:var(--r)}.spectrum i:nth-child(2){background:var(--o)}
+.spectrum i:nth-child(3){background:var(--y)}.spectrum i:nth-child(4){background:var(--g)}
+.scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(120,100,20,.08)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.facts b{display:block;font-size:1.4rem}.facts span{font-size:.8rem;color:var(--mute)}
+label{display:block;font-weight:500;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:3px solid var(--y);border-color:var(--o)}
+button,input{-webkit-appearance:none;appearance:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 22px;font-weight:700;min-height:48px;touch-action:manipulation}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.primary{background:var(--g);color:#fff;width:100%;margin-top:16px;font-size:1.05rem}
+.primary:hover{background:#278a4d}
+.primary:disabled{background:#cfd8c9;cursor:not-allowed}
+.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g));background-size:720px 100%;transition:width .35s}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);color:var(--ink);padding:14px 16px;font-weight:500;width:100%}
+.opt:hover{border-color:var(--y)}
+.opt em{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:#fff3c4;display:grid;place-items:center;font-weight:700}
+.opt.sel{border-color:var(--o);background:#fff4e6}
+.opt.sel em{background:var(--o);color:#fff}
+.score{text-align:center}
+.num{font-size:clamp(5rem,28vw,9rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--c,var(--g))}
+.badge{display:inline-block;padding:6px 16px;border-radius:99px;background:var(--c,var(--g));color:#fff;font-weight:700;margin:8px 0 14px}
+.badge.y{color:#4a3600}
+.track{position:relative;margin:34px 6px 8px}
+.track .spectrum{margin:0}
+.pin{position:absolute;top:-22px;left:0;width:0;transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
+.pin::before{content:"";position:absolute;left:-9px;top:0;border:9px solid transparent;border-top:14px solid var(--ink)}
+.review{margin-top:22px}
+.rv{border-top:1px solid var(--line);padding:12px 0;font-size:.95rem}
+.rv b{display:block}.ok{color:var(--g)}.no{color:var(--r)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.row button{flex:1;min-width:140px}
+.hide{display:none}
+.note{font-size:.8rem;color:var(--mute);margin-top:18px}
+@media(max-width:420px){.card{padding:16px}.facts{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Safari/iOS and narrow-screen fallbacks */
+main{padding-left:18px;padding-right:18px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+input[type=text]{font-size:16px;min-width:0}
+button{-webkit-appearance:none;appearance:none;white-space:normal}
+.opt span{min-width:0;overflow-wrap:break-word;word-break:break-word}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts div{min-width:0;padding:8px 4px;overflow-wrap:break-word}
+.row button{min-width:0;flex:1 1 140px}
+@media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:12px}.opt{padding:12px}.facts b{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<main>
+<section id="intro">
+<noscript><p role="alert">Trang cần JavaScript. Hãy mở đường dẫn website bằng Safari hoặc Chrome, không dùng chế độ xem trước tệp HTML.</p></noscript>
+<h1>Bài test IQ<br>20 câu, khoảng 15 phút</h1>
+<p class="mute">Logic, dãy số và suy luận ngôn ngữ. Làm lần lượt từng câu, không giới hạn thời gian từng câu.</p>
+<div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="scale" aria-hidden="true"><span>70</span><span>100</span><span>145</span></div>
+<div class="card" style="margin-top:24px">
+<label for="name">Tên của bạn (không bắt buộc)</label>
+<input type="text" id="name" maxlength="40" autocomplete="name" placeholder="Ví dụ: Minh Anh">
+<button class="primary" type="button" id="start">Bắt đầu làm bài</button>
+</div>
+<p class="note">Bài test chỉ mang tính tham khảo và giải trí, không thay thế đánh giá của chuyên gia tâm lý.</p>
+</section>
+
+<section id="quiz" class="hide">
+<div class="top"><span id="cnt"></span><span id="clock"></span></div>
+<div class="bar"><div id="prog"></div></div>
+<div class="card">
+<h2 id="q"></h2>
+<div class="opts" id="opts"></div>
+<button class="primary" type="button" id="next" disabled>Câu tiếp theo</button>
+</div>
+</section>
+
+<section id="result" class="hide">
+<div class="card score">
+<p class="mute" id="who" style="margin:0"></p>
+<div class="num" id="iq">0</div>
+<span class="badge" id="lvl"></span>
+<p id="desc"></p>
+<div class="track">
+<div class="spectrum"><i></i><i></i><i></i><i></i></div>
+<div class="pin" id="pin"></div>
+</div>
+<div class="scale"><span>70</span><span>85</span><span>100</span><span>115</span><span>145</span></div>
+<div class="facts">
+<div><b id="right">0</b><span>Câu đúng</span></div>
+<div><b id="pct">0%</b><span>Tỷ lệ đúng</span></div>
+<div><b id="time">0</b><span>Thời gian</span></div>
+</div>
+<div class="row"><button class="primary" type="button" id="again" style="margin:0">Làm lại</button><button class="ghost" type="button" id="tog">Xem đáp án</button></div>
+<div class="review hide" id="review" style="text-align:left"></div>
+<p class="note">Điểm IQ được quy đổi từ số câu đúng và chỉ mang tính tham khảo.</p>
+</div>
+</section>
+</main>
+
+<script>
+"use strict";
+var Q=[
+["2, 4, 8, 16, ?",["24","30","32","36"],2],
+["3, 6, 9, 12, ?",["14","15","16","18"],1],
+["1, 4, 9, 16, 25, ?",["30","34","36","49"],2],
+["2, 3, 5, 8, 13, ?",["18","20","21","24"],2],
+["5, 10, 20, 40, ?",["60","70","80","100"],2],
+["100, 91, 82, 73, ?",["62","64","66","60"],1],
+["2, 6, 12, 20, 30, ?",["40","42","44","36"],1],
+["1, 2, 6, 24, 120, ?",["240","600","720","840"],2],
+["Bác sĩ : Bệnh viện = Giáo viên : ?",["Học sinh","Sách","Trường học","Bảng"],2],
+["Nóng : Lạnh = Sáng : ?",["Đèn","Tối","Mặt trời","Mờ"],1],
+["Từ nào không cùng nhóm với các từ còn lại?",["Táo","Cam","Chuối","Cà rốt","Xoài"],3],
+["Từ nào không cùng nhóm với các từ còn lại?",["Hà Nội","Huế","Đà Nẵng","Sông Hồng"],3],
+["Tất cả loài mèo là động vật. Tom là một con mèo. Vậy kết luận nào đúng?",["Tom là chó","Tom là động vật","Tom không phải động vật","Không thể kết luận"],1],
+["An cao hơn Bình, Bình cao hơn Chi. Ai thấp nhất?",["An","Bình","Chi","Không xác định được"],2],
+["Bây giờ là 3 giờ. Sau 100 giờ nữa là mấy giờ (theo đồng hồ 12 giờ)?",["5 giờ","6 giờ","7 giờ","8 giờ"],2],
+["5 máy làm 5 sản phẩm trong 5 phút. Hỏi 100 máy làm 100 sản phẩm trong bao nhiêu phút?",["1 phút","5 phút","20 phút","100 phút"],1],
+["Một cây bút và một quyển vở giá tổng cộng 11.000đ. Vở đắt hơn bút đúng 10.000đ. Cây bút giá bao nhiêu?",["500đ","1.000đ","1.500đ","5.000đ"],0],
+["3 người làm xong một việc trong 6 ngày. Với 6 người cùng năng suất thì làm xong trong mấy ngày?",["2 ngày","3 ngày","4 ngày","12 ngày"],1],
+["4, 9, 19, 39, ?",["78","79","80","89"],1],
+["A, C, E, G, ?",["H","I","J","K"],1]
+];
+var L=["A","B","C","D","E"],i=0,ans=[],t0=0,tm=null,active=false;
+function $(id){return document.getElementById(id)}
+function setClass(el,name,on){if(on){el.classList.add(name)}else{el.classList.remove(name)}}
+function show(id){["intro","quiz","result"].forEach(function(s){setClass($(s),"hide",s!==id)});window.scrollTo(0,0)}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r}
+function tick(){if(active){$("clock").textContent=fmt(Math.max(0,Math.floor((Date.now()-t0)/1000)))}}
+document.addEventListener("visibilitychange",tick);window.addEventListener("pageshow",tick);
+function render(){
+ var q=Q[i],o=$("opts");o.innerHTML="";
+ $("cnt").textContent="Câu "+(i+1)+"/"+Q.length;
+ $("prog").style.width=(i/Q.length*100)+"%";
+ $("q").textContent=q[0];
+ q[1].forEach(function(t,k){var b=document.createElement("button");b.className="opt";b.type="button";b.setAttribute("aria-pressed","false");
+  b.innerHTML="<em>"+L[k]+"</em><span></span>";b.lastChild.textContent=t;
+  b.onclick=function(){ans[i]=k;[].forEach.call(o.children,function(c,j){setClass(c,"sel",j===k);c.setAttribute("aria-pressed",j===k?"true":"false")});$("next").disabled=false};
+  o.appendChild(b)});
+ $("next").disabled=true;
+ $("next").textContent=i===Q.length-1?"Xem kết quả":"Câu tiếp theo";
+}
+$("start").onclick=function(){if(active)return;i=0;ans=[];t0=Date.now();active=true;$("name").blur();clearInterval(tm);tm=setInterval(tick,1000);tick();show("quiz");render()};
+$("next").onclick=function(){if(!active||typeof ans[i]!=="number")return;if(i<Q.length-1){i++;render();window.scrollTo(0,0)}else finish()};
+function level(iq){
+ if(iq>=130)return["Xuất sắc","var(--g)","","Khả năng tư duy logic và suy luận rất nổi bật, thuộc nhóm hiếm trong cộng đồng."];
+ if(iq>=115)return["Giỏi","var(--g)","","Tư duy tốt, nhận ra quy luật nhanh và xử lý vấn đề phức tạp hiệu quả."];
+ if(iq>=100)return["Khá","var(--y)","y","Năng lực tư duy trên mức trung bình, vững ở cả logic số và suy luận ngôn ngữ."];
+ if(iq>=85)return["Trung bình","var(--o)","","Năng lực tư duy ở mức phổ biến. Luyện tập thêm dạng dãy số sẽ giúp bạn tiến bộ rõ rệt."];
+ return["Cần cải thiện","var(--r)","","Kết quả lần này chưa cao. Hãy nghỉ ngơi, đọc kỹ đề và thử lại, điểm số có thể thay đổi nhiều."];
+}
+function finish(){
+ if(!active)return;active=false;clearInterval(tm);tm=null;
+ var sec=Math.max(0,Math.floor((Date.now()-t0)/1000)),right=0;
+ Q.forEach(function(q,k){if(ans[k]===q[2])right++});
+ var iq=Math.round(70+right*3.75),lv=level(iq),n=$("name").value.trim();
+ $("who").textContent=n?"Kết quả của "+n:"Kết quả của bạn";
+ $("lvl").textContent=lv[0];$("lvl").className="badge "+lv[2];
+ $("desc").textContent=lv[3];
+ var colors={"var(--g)":"#2fa05a","var(--y)":"#f6bd16","var(--o)":"#f58220","var(--r)":"#e23d3d"};
+ $("iq").style.color=colors[lv[1]];$("lvl").style.backgroundColor=colors[lv[1]];
+ $("right").textContent=right+"/"+Q.length;
+ $("pct").textContent=Math.round(right/Q.length*100)+"%";
+ $("time").textContent=fmt(sec);
+ var rv=$("review");rv.innerHTML="";rv.classList.add("hide");$("tog").textContent="Xem đáp án";
+ Q.forEach(function(q,k){var d=document.createElement("div");d.className="rv";var ok=ans[k]===q[2];
+  var b=document.createElement("b");b.textContent=(k+1)+". "+q[0];d.appendChild(b);
+  var s=document.createElement("span");s.className=ok?"ok":"no";
+  s.textContent=ok?"Đúng: "+q[1][q[2]]:"Bạn chọn: "+q[1][ans[k]]+" | Đáp án: "+q[1][q[2]];d.appendChild(s);rv.appendChild(d)});
+ show("result");
+ $("iq").textContent=String(iq);
+ $("pin").style.left=((iq-70)/75*100)+"%";
+}
+$("tog").onclick=function(){var r=$("review"),h=!r.classList.contains("hide");setClass(r,"hide",h);$("tog").textContent=h?"Xem đáp án":"Ẩn đáp án"};
+$("again").onclick=function(){active=false;clearInterval(tm);tm=null;show("intro")};
+</script>
+</body>
+</html>
